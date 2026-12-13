@@ -1,0 +1,241 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=0.95in,top=0.85in,footskip=0.45in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+% ---- author block: change these three lines to rebrand the paper ----
+\newcommand{\authorname}{Jimmy Edgar}
+\newcommand{\authoraffil}{Independent Researcher, Department of Conspicuous Non-Consumption}
+\newcommand{\footerline}{@jimmyedgar $\cdot$ Working Paper No.\ $6\ln 2$}
+% ----------------------------------------------------------------------
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\ttfamily \footerline}
+\fancyfoot[R]{\small \thepage}
+
+\captionsetup{font=small,labelfont=bf}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\vspace{-1.2cm}\Large The Instagram Story View as a Costly Signal: A Spence Model in Which Viewing Within Four Minutes Reveals 99\% Obsession and Nobody Views a Story in Its Last Three Hours}
+\author{\authorname\\[2pt]\normalsize \authoraffil}
+\date{November 29, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+\noindent Every follower who views a story reveals when they viewed it. We model the delay as a signal in the sense of Spence: everyone wants to look casual, but waiting is painful in proportion to how much you care, so only the uninterested can afford to wait. The equilibrium delay is logarithmic in indifference, $d^\star=B\ln(1/\theta)$. Calibrated, a view within four minutes reveals at least $98.9\%$ of maximum obsession; the median follower views after $6\ln2$ hours ($4$\,h\,$10$\,min); inferred interest halves every $4$\,h\,$10$\,min; $3\%$ never look; and nobody views during the last three hours before the story expires. Delays are memoryless, so refreshing the viewer list is futile. The ``wait a few hours so it doesn't look desperate'' rule is a pooling equilibrium that conveys exactly as much as viewing instantly, which is nothing. Viewing without replying carries no information at all.
+\end{abstract}
+
+\section{The Story Game}
+
+\begin{definition}[Story game]\label{def:game}
+A poster posts a story at time $0$; it expires at $T=24$ hours. Each follower has an interest level $\theta\in(0,1]$, privately known and distributed uniformly. A follower chooses a delay $d\in[0,T]$ before viewing, with $d=T$ meaning \emph{never}, and the poster observes $d$. A follower's payoff is
+\begin{equation}\label{eq:payoff}
+  U(d;\theta)=-B\,\hat\theta(d)\;-\;\theta\,d,
+\end{equation}
+where $\hat\theta(d)$ is the poster's posterior mean of $\theta$ and $B>0$ is the cost of looking interested, measured in hours. The second term is impatience: each hour of not looking costs a follower an amount equal to how much they care.
+\end{definition}
+
+\noindent The first term is the principle of least interest \cite{waller1938}: the party who cares less has the power, so everyone wants to be believed to care less. The second makes delay a costly signal whose cost falls with indifference, which is the single-crossing condition of \cite{spence1973}.
+
+\begin{theorem}[The equilibrium story view]\label{thm:main}
+Let $B<2T$ and $\theta_c=e^{1/2-T/B}$. The following is a perfect Bayesian equilibrium. A follower with $\theta\ge\theta_c$ views after
+\[
+  d^\star(\theta)=B\ln\frac1\theta ,
+\]
+and the poster infers $\hat\theta(d)=e^{-d/B}$; a follower with $\theta<\theta_c$ never views. No one views during the final $B/2$ hours. With $B=6$ hours:
+(i) a view within $4$ minutes reveals interest of at least $e^{-1/90}=98.9\%$ of the maximum, and only $1.1\%$ of followers do it;
+(ii) the median follower views after $6\ln 2$ hours, or $4$\,h\,$10$\,min, and inferred interest halves every $4$\,h\,$10$\,min;
+(iii) $\theta_c=e^{-3.5}$, so $3.0\%$ of followers never view, and nobody views between hour $21$ and hour $24$.
+\end{theorem}
+
+\begin{proof}
+\emph{Beliefs.} On $[\theta_c,1]$, $d^\star$ is a strictly decreasing bijection onto $[0,T-B/2]$ with inverse $e^{-d/B}$, since $B\ln(1/\theta_c)=T-B/2$. At $d=T$ Bayes' rule gives the mean of the pool, $\theta_c/2$. Off the path, on $(T-B/2,T)$, set $\hat\theta=1$.
+\emph{Viewers do not mimic viewers.} A type $\theta$ who takes the delay of type $s\in[\theta_c,1]$ gets $V(s;\theta)=-Bs-\theta B\ln(1/s)$, which is strictly concave in $s$ with maximum at $s=\theta$.
+\emph{Viewers do not join the pool.} For $\theta\ge\theta_c$, put $x=\theta_c/\theta\in(0,1]$ and use $T=B/2+B\ln(1/\theta_c)$:
+$U_{\text{pool}}-V(\theta;\theta)=-\tfrac B2\theta_c-\theta T+B\theta+B\theta\ln\theta=B\theta\big[\tfrac{1-x}{2}+\ln x\big]\le0$, because the bracket vanishes at $x=1$ and is increasing on $(0,1]$.
+\emph{The pool does not view.} For $\theta<\theta_c$ the best mimicry is $s=\theta_c$ by concavity, and $U_{\text{pool}}-V(\theta_c;\theta)=\tfrac B2(\theta_c-\theta)>0$.
+\emph{No one views late.} Mimicking $s=1$ yields $-B$, so every type's payoff is at least $-B$, while an off-path delay yields $-B-\theta d<-B$.
+The numbers: $1-e^{-1/90}=0.011$; the median $\theta$ is $\tfrac12$; $e^{-3.5}=0.030$; $T-B/2=21$.
+\end{proof}
+
+\noindent The costly signal, then, is not the view but the wait. In Zahavi's terms \cite{zahavi1975} the handicap that only the fit can afford is \emph{not looking}; in Veblen's \cite{veblen1899} it is conspicuous leisure, consumed in the form of somebody else's story.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=6.0cm,
+  xmin=0, xmax=24, ymin=0, ymax=1.08,
+  xtick={0,3,...,24},
+  xlabel={hours after posting at which the follower views ($d$)}, ylabel={inferred interest $\hat\theta$},
+  axis lines=left, tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  samples=120]
+  \fill[red!7] (axis cs:21,0) rectangle (axis cs:24,1.08);
+  \node[font=\scriptsize,red!60!black,align=center] at (axis cs:22.5,0.6) {nobody\\views};
+  \addplot[very thick,blue!70!black,domain=0:21] {exp(-x/6)};
+  \node[font=\scriptsize,blue!70!black,anchor=west] at (axis cs:12.5,0.5) {equilibrium belief $\hat\theta=e^{-d/6}$};
+  \addplot[only marks,mark=*,mark size=2.2pt,blue!70!black] coordinates {(24,0.0151)};
+  \node[font=\scriptsize,anchor=south east] at (axis cs:23.9,0.05) {never};
+  % indifference lines, tangent at d=6 ln(1/theta)
+  \addplot[thick,dashed,gray!70!black,domain=0:4.5] {0.8-(0.8/6)*(x-1.33886)};
+  \addplot[thick,dashed,gray!70!black,domain=2:10] {0.4-(0.4/6)*(x-5.49774)};
+  \addplot[thick,dashed,gray!70!black,domain=6:17.5] {0.15-(0.15/6)*(x-11.38272)};
+  \addplot[only marks,mark=o,mark size=2.2pt,black] coordinates {(1.33886,0.8) (5.49774,0.4) (11.38272,0.15)};
+  \node[font=\scriptsize,anchor=south west] at (axis cs:1.6,0.82) {$\theta=0.8$};
+  \node[font=\scriptsize,anchor=south west] at (axis cs:5.8,0.42) {$\theta=0.4$};
+  \node[font=\scriptsize,anchor=south west] at (axis cs:11.7,0.17) {$\theta=0.15$};
+\end{axis}
+\end{tikzpicture}
+\caption{The poster's inference schedule (solid) and the indifference lines of three followers (dashed). Utility rises toward the lower left. Each follower's best attainable point is where an indifference line touches the schedule, which is at $d=6\ln(1/\theta)$. Viewing during hours $21$--$24$ is off the equilibrium path and is read as maximal interest, so nobody does it.}
+\label{fig:indiff}
+\end{figure}
+
+\section{Consequences}
+
+\begin{corollary}[Refreshing is futile]\label{cor:memoryless}
+In the equilibrium of Theorem~\ref{thm:main}, the share of followers who have not viewed by hour $t<T-B/2$ is $e^{-t/B}$. Delays are exponential with mean $B$ and therefore memoryless: the probability that a follower who has not yet viewed will view within the next hour is $1-e^{-1/B}=15.4\%$, whether you posted five minutes ago or five hours ago.
+\end{corollary}
+
+\begin{proof}
+$\Pr(d^\star>t)=\Pr(\theta<e^{-t/B})=e^{-t/B}$ for $t<T-B/2$, since $\theta$ is uniform. The conditional probability is $1-e^{-(t+1)/B}/e^{-t/B}$.
+\end{proof}
+
+\begin{corollary}[Somebody is always obsessed]\label{cor:first}
+With $n$ followers the first view arrives after an expected $B/n$ hours, up to a correction of order $\theta_c^{\,n}$. With $n=300$ it arrives after $72$ seconds, and a view at that moment is read as interest $e^{-1/300}=99.7\%$.
+\end{corollary}
+
+\begin{proof}
+For $t<T-B/2$, $\Pr(\min_i d_i>t)=e^{-nt/B}$, so the minimum is exponential with mean $B/n$ until hour $T-B/2$, where the remaining probability $e^{-n(T-B/2)/B}=\theta_c^{\,n}$ sits ($\approx10^{-456}$ for $n=300$).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.88\textwidth, height=5.4cm,
+  xmode=log, xmin=0.008, xmax=1, ymin=0, ymax=26,
+  xtick={0.01,0.03,0.1,0.3,1}, xticklabels={0.01,0.03,0.1,0.3,1},
+  ytick={0,4,8,12,16,21,24},
+  xlabel={interest $\theta$ (log scale)}, ylabel={equilibrium delay (hours)},
+  axis lines=left, tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  samples=100]
+  \fill[red!7] (axis cs:0.008,21) rectangle (axis cs:1,24);
+  \node[font=\scriptsize,red!60!black,anchor=west] at (axis cs:0.25,22.5) {dead zone, hours 21--24};
+  \addplot[very thick,blue!70!black,domain=0.0301974:1] {6*ln(1/x)};
+  \addplot[very thick,blue!70!black,domain=0.008:0.0301974] {24};
+  \draw[dotted,thick] (axis cs:0.0301974,21) -- (axis cs:0.0301974,24);
+  \node[font=\scriptsize,anchor=north,align=center] at (axis cs:0.0145,23.6) {never view\\($3.0\%$)};
+  \fill[black] (axis cs:0.5,4.15888) circle (2.2pt);
+  \node[font=\scriptsize,anchor=north east] at (axis cs:0.47,3.6) {median: $4$\,h\,$10$\,min};
+  \node[font=\scriptsize,anchor=south,align=center] at (axis cs:0.3,12) {$d^\star=6\ln(1/\theta)$:\\a straight line};
+\end{axis}
+\end{tikzpicture}
+\caption{Equilibrium delay against interest (Theorem~\ref{thm:main}). On a log scale the schedule is a straight line down to $\theta_c=e^{-3.5}$, below which followers stop pretending and never view. The jump from hour $21$ to ``never'' empties the last three hours of the story's life.}
+\label{fig:delay}
+\end{figure}
+
+\begin{remark}
+The dead zone arises because ``never'' is a pool. Its members are inferred to have average interest $\theta_c/2$, which is lower than that of any viewer, so a follower about to view at hour $22$ gains more by not viewing at all. The last three hours of every story are therefore watched by nobody, a prediction we invite the platform to test.
+\end{remark}
+
+\section{Strategic Delay}
+
+Folk advice holds that one should wait a few hours before viewing so as not to look desperate. If everybody follows it, the delay is a pooling equilibrium.
+
+\begin{proposition}[The three-hour rule]\label{prop:pool}
+Let $\mu=\mathbb{E}\theta=\tfrac12$. For every $d_p\in[0,B(1-\mu)]$ there is an equilibrium in which all followers view at exactly $d_p$ and any other delay is read as $\hat\theta=1$. With $B=6$ the longest sustainable rule is $d_p=3$ hours. All such equilibria reveal nothing, and the one with $d_p=0$ makes every follower strictly better off than any other.
+\end{proposition}
+
+\begin{proof}
+On the path $\hat\theta=\mu$ and type $\theta$ gets $-B\mu-\theta d_p$. Deviating to $d\neq d_p$ yields $-B-\theta d\le-B$. Hence the pool holds for every type if and only if $\theta d_p\le B(1-\mu)$ for all $\theta\le1$, that is, $d_p\le B(1-\mu)=3$. Every pool has $\hat\theta=\mu$, and the payoff $-B\mu-\theta d_p$ is strictly decreasing in $d_p$.
+\end{proof}
+
+\begin{corollary}[Futility of looking casual]
+Waiting three hours so as not to look desperate conveys exactly as much information as viewing instantly, namely none, and costs every follower $3\theta$.
+\end{corollary}
+
+\noindent The pool is fragile. A follower who views more than $B$ hours after the herd cannot be very interested, since a highly interested follower would not pay that much delay even to be thought indifferent; the intuitive criterion of \cite{choKreps1987} then grants such a deviation a low belief, which the least interested strictly prefer, and the pool unravels toward the separating schedule of Theorem~\ref{thm:main}. Its smooth shape is the one forced by incentive compatibility with a continuum of types \cite{mailath1987,riley1979}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.88\textwidth, height=5.2cm,
+  xmin=0, xmax=24, ymin=0, ymax=1.05,
+  xtick={0,3,...,24},
+  xlabel={hours since posting}, ylabel={share yet to view},
+  axis lines=left, tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  legend style={font=\footnotesize,draw=none,at={(0.98,0.97)},anchor=north east},legend cell align=left,
+  samples=120]
+  \addplot[very thick,blue!70!black,domain=0:21] {exp(-x/6)};
+  \addlegendentry{separating (Theorem~\ref{thm:main})}
+  \addplot[very thick,blue!70!black,domain=21:24,forget plot] {0.0302};
+  \addplot[thick,dashed,red!70!black] coordinates {(0,1) (3,1) (3,0) (24,0)};
+  \addlegendentry{three-hour rule (Proposition~\ref{prop:pool})}
+  \draw[dotted,thick] (axis cs:5,0) -- (axis cs:5,0.4346);
+  \draw[dotted,thick] (axis cs:6,0) -- (axis cs:6,0.3679);
+  \node[font=\scriptsize,anchor=west,align=left] at (axis cs:6.4,0.47) {each hour, $15.4\%$ of those left view,\\however long you have waited};
+  \node[font=\scriptsize,anchor=south] at (axis cs:22.5,0.06) {$3.0\%$ never};
+\end{axis}
+\end{tikzpicture}
+\caption{Share of followers who have not yet viewed. Under separation the curve is exponential, hence memoryless (Corollary~\ref{cor:memoryless}), and flat during the dead zone. Under the three-hour rule everybody views at once, at 3:00, and the poster learns nothing.}
+\label{fig:survival}
+\end{figure}
+
+\section{Viewed, No Reply}
+
+\begin{proposition}[Left on viewed]\label{prop:noreply}
+In the equilibrium of Theorem~\ref{thm:main}, let a follower who views also choose whether to reply, by any rule that may depend on $\theta$. Then the poster's belief after ``viewed at $d$, no reply'' equals her belief after ``viewed at $d$''. A reply, or its absence, carries no information about interest.
+\end{proposition}
+
+\begin{proof}
+For $d\le T-B/2$ the posterior given $d$ is the point mass at $e^{-d/B}$. Conditioning a point mass on any further event of positive probability returns the same point mass.
+\end{proof}
+
+\noindent Once the timestamp is observed, the reply is cheap talk \cite{crawfordSobel1982} about a quantity the poster already knows. Silence after a view at minute three is not mysterious: interest was disclosed at minute three, and the follower merely has nothing to say about your brunch.
+
+\begin{remark}
+The model takes the poster to observe $d$ exactly, for instance by refreshing the viewer list at a frequency we decline to model. By Corollary~\ref{cor:memoryless}, the optimal refresh frequency of a Bayesian poster is low, which places every actual poster outside the model.
+\end{remark}
+
+\section{Conclusion}
+
+A story view is a costly signal, but the cost sits on the wait rather than on the view: only the uninterested can afford to wait, so everyone else is revealed by how soon they look. The equilibrium delay is logarithmic in indifference, interest halves every four hours and ten minutes, the fastest viewer is always close to maximally obsessed, and the last three hours of a story are watched by nobody. Strategic delay is possible but pointless, and leaving a story on viewed says nothing the timestamp did not already say. This paper extends the companion work on height \cite{edgar2026a}, body count \cite{edgar2026b} and situationships \cite{edgar2026c} to the attention market.
+
+\paragraph{Data and code availability.} None, as is traditional.
+
+\begin{thebibliography}{99}\small
+\bibitem{choKreps1987} I.-K. Cho and D.~M. Kreps. Signaling games and stable equilibria. \emph{Quarterly Journal of Economics}, 102(2):179--221, 1987.
+\bibitem{crawfordSobel1982} V.~P. Crawford and J.~Sobel. Strategic information transmission. \emph{Econometrica}, 50(6):1431--1451, 1982.
+\bibitem{edgar2026a} J.~Edgar. On the hyperinflation of self-reported height on dating platforms. Working Paper No.\ $6'0''$, 2026.
+\bibitem{edgar2026b} J.~Edgar. On the conservation of body count. Working Paper No.\ $\sqrt2$, 2026.
+\bibitem{edgar2026c} J.~Edgar. The situationship is a Ponzi scheme. Working Paper No.\ $t^\star\approx3$, 2026.
+\bibitem{mailath1987} G.~J. Mailath. Incentive compatibility in signaling games with a continuum of types. \emph{Econometrica}, 55(6):1349--1365, 1987.
+\bibitem{riley1979} J.~G. Riley. Informational equilibrium. \emph{Econometrica}, 47(2):331--359, 1979.
+\bibitem{spence1973} M.~Spence. Job market signaling. \emph{Quarterly Journal of Economics}, 87(3):355--374, 1973.
+\bibitem{veblen1899} T.~Veblen. \emph{The Theory of the Leisure Class}. Macmillan, 1899.
+\bibitem{waller1938} W.~Waller. \emph{The Family: A Dynamic Interpretation}. 1938.
+\bibitem{zahavi1975} A.~Zahavi. Mate selection: A selection for a handicap. \emph{Journal of Theoretical Biology}, 53(1):205--214, 1975.
+\end{thebibliography}
+
+\end{document}
